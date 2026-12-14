@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Anja Nedeljkovic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F8F6F1',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#EEEAE2',
+        'light-on-surface': '#252A27',
+        'light-on-surface-secondary': '#626A63',
+        'light-primary': '#58745F',
+        'light-primary-hover': '#405B47',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B58B75',
+        'light-on-secondary': '#252A27',
+        'light-border': '#DEDCD3',
+        'light-highlight': '#E5EBDD',
+        'light-decorative': '#D8C6AF',
+        'dark-background': '#171C19',
+        'dark-surface': '#222A25',
+        'dark-surface-secondary': '#2B352E',
+        'dark-on-surface': '#F1F0E9',
+        'dark-on-surface-secondary': '#C0C9BF',
+        'dark-primary': '#A4C5A7',
+        'dark-primary-hover': '#BED8BE',
+        'dark-on-primary': '#171C19',
+        'dark-secondary': '#D0A78D',
+        'dark-on-secondary': '#171C19',
+        'dark-border': '#414D43',
+        'dark-highlight': '#303E33',
+        'dark-decorative': '#796B58',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '32px',
+        'full': '999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '40px',
+        'xl': '64px',
+        'xxl': '96px',
+        'section': '120px',
+        'mobile-gutter': '20px',
+        'desktop-gutter': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'editorial-note': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '240ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* Anja Nedeljkovic — Personal Portfolio ("The Art of Science")
+   Shared editorial CSS tokens, typography helpers, and micro-interactions */
+
+:root {
+  --bg: #F8F6F1;
+  --surface: #FFFFFF;
+  --surface-secondary: #EEEAE2;
+  --text-primary: #252A27;
+  --text-secondary: #626A63;
+  --accent: #58745F;
+  --accent-hover: #405B47;
+  --accent-secondary: #B58B75;
+  --border: #DEDCD3;
+  --highlight: #E5EBDD;
+  --decorative: #D8C6AF;
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.07);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.10);
+}
+
+html.dark {
+  --bg: #171C19;
+  --surface: #222A25;
+  --surface-secondary: #2B352E;
+  --text-primary: #F1F0E9;
+  --text-secondary: #C0C9BF;
+  --accent: #A4C5A7;
+  --accent-hover: #BED8BE;
+  --accent-secondary: #D0A78D;
+  --border: #414D43;
+  --highlight: #303E33;
+  --decorative: #796B58;
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.18);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.editorial-shadow-subtle {
+  box-shadow: var(--shadow-subtle);
+}
+
+.editorial-shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+.editorial-card-hover {
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), box-shadow 240ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease-out;
+}
+
+.editorial-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.interest-tile-media {
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.interest-tile:hover .interest-tile-media {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-card-hover,
+  .editorial-link::after,
+  .interest-tile-media {
+    transition: none !important;
+  }
+  .editorial-card-hover:hover {
+    transform: none;
+  }
+  .interest-tile:hover .interest-tile-media {
+    transform: none;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-sm border-b border-light-border dark:border-dark-border">
+    <div class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter h-[80px] flex items-center justify-between gap-md">
+      <a href="index.html" class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" data-design-text-token="title-lg">
+        Anja Nedeljkovic
+      </a>
+
+      <div class="flex items-center gap-md md:gap-lg">
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-lg">
+          <a href="index.html" class="editorial-link font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="projects.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-1" data-design-text-token="label-lg">Projects</a>
+          <a href="about.html" class="editorial-link font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-theme-toggle type="button" aria-pressed="false" aria-label="Switch to dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-secondary dark:border-dark-border dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-border bg-light-surface text-light-on-surface dark:border-dark-border dark:bg-dark-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" data-mobile-menu aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background px-mobile-gutter py-sm">
+      <div class="flex flex-col gap-sm">
+        <a href="index.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-xs" data-design-text-token="label-lg">Home</a>
+        <a href="projects.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary py-xs" data-design-text-token="label-lg">Projects</a>
+        <a href="about.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-xs" data-design-text-token="label-lg">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Introduction -->
+    <section class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter pt-lg pb-lg md:pt-xl md:pb-xl">
+      <div class="flex flex-col gap-sm max-w-2xl">
+        <div class="inline-flex items-center gap-xs">
+          <span class="w-6 h-px bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">
+            SELECTED WORK
+          </span>
+        </div>
+        <h1 class="font-display text-display-hero-mobile md:text-display-hero text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-hero">
+          Things I&#39;ve explored.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty" data-design-text-token="body-lg">
+          A collection of projects, experiments and learning experiences from my journey into bioinformatics.
+        </p>
+      </div>
+    </section>
+
+    <!-- Project Cards Grid -->
+    <section class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter pb-xl md:pb-xxl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+        <!-- Project Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between p-lg rounded-lg bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border editorial-shadow-subtle editorial-card-hover">
+          <div class="flex flex-col gap-md">
+            <div class="aspect-[4/3] w-full rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex flex-col items-center justify-center p-md text-center">
+              <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary opacity-60 mb-xs" aria-hidden="true">genetics</span>
+              <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">[Project visual placeholder]</span>
+            </div>
+
+            <header>
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">[Bioinformatics]</span>
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">[Project title]</h2>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty" data-design-text-token="body-md">
+              [Project description]
+            </p>
+
+            <!-- Technologies -->
+            <div class="flex flex-wrap gap-xs" aria-label="Technologies">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[Python]</span>
+              </span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[R]</span>
+              </span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[Other tools]</span>
+              </span>
+            </div>
+
+            <!-- Contribution & Learnings -->
+            <div class="flex flex-col gap-sm pt-xs border-t border-light-border dark:border-dark-border">
+              <div>
+                <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-sm">My contribution</span>
+                <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-lg">[Your role and responsibilities]</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-sm">What I learned</span>
+                <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-lg">[Skills or knowledge gained]</p>
+              </div>
+            </div>
+
+            <!-- Mandatory Teammate Feedback -->
+            <div class="p-sm rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">What my teammate says:</span>
+              <p class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">
+                &#34;[Teammate&#39;s feedback or testimonial]&#34;
+              </p>
+            </div>
+          </div>
+
+          <footer class="pt-md mt-md border-t border-light-border dark:border-dark-border">
+            <a href="#" class="editorial-link font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">View project →</a>
+          </footer>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between p-lg rounded-lg bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border editorial-shadow-subtle editorial-card-hover">
+          <div class="flex flex-col gap-md">
+            <div class="aspect-[4/3] w-full rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex flex-col items-center justify-center p-md text-center">
+              <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary opacity-60 mb-xs" aria-hidden="true">biotech</span>
+              <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">[Project visual placeholder]</span>
+            </div>
+
+            <header>
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">[Genetics]</span>
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">[Project title]</h2>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty" data-design-text-token="body-md">
+              [Project description]
+            </p>
+
+            <!-- Technologies -->
+            <div class="flex flex-wrap gap-xs" aria-label="Technologies">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[Python]</span>
+              </span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[R]</span>
+              </span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[Other tools]</span>
+              </span>
+            </div>
+
+            <!-- Contribution & Learnings -->
+            <div class="flex flex-col gap-sm pt-xs border-t border-light-border dark:border-dark-border">
+              <div>
+                <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-sm">My contribution</span>
+                <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-lg">[Your role and responsibilities]</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-sm">What I learned</span>
+                <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-lg">[Skills or knowledge gained]</p>
+              </div>
+            </div>
+
+            <!-- Mandatory Teammate Feedback -->
+            <div class="p-sm rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">What my teammate says:</span>
+              <p class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">
+                &#34;[Teammate&#39;s feedback or testimonial]&#34;
+              </p>
+            </div>
+          </div>
+
+          <footer class="pt-md mt-md border-t border-light-border dark:border-dark-border">
+            <a href="#" class="editorial-link font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">View project →</a>
+          </footer>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between p-lg rounded-lg bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border editorial-shadow-subtle editorial-card-hover">
+          <div class="flex flex-col gap-md">
+            <div class="aspect-[4/3] w-full rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex flex-col items-center justify-center p-md text-center">
+              <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary opacity-60 mb-xs" aria-hidden="true">science</span>
+              <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">[Project visual placeholder]</span>
+            </div>
+
+            <header>
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">[Programming / Research]</span>
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">[Project title]</h2>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty" data-design-text-token="body-md">
+              [Project description]
+            </p>
+
+            <!-- Technologies -->
+            <div class="flex flex-wrap gap-xs" aria-label="Technologies">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[Python]</span>
+              </span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[R]</span>
+              </span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-sm py-xs rounded-full bg-light-highlight text-light-on-surface dark:bg-dark-highlight dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">[Other tools]</span>
+              </span>
+            </div>
+
+            <!-- Contribution & Learnings -->
+            <div class="flex flex-col gap-sm pt-xs border-t border-light-border dark:border-dark-border">
+              <div>
+                <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-sm">My contribution</span>
+                <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-lg">[Your role and responsibilities]</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-sm">What I learned</span>
+                <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-lg">[Skills or knowledge gained]</p>
+              </div>
+            </div>
+
+            <!-- Mandatory Teammate Feedback -->
+            <div class="p-sm rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">What my teammate says:</span>
+              <p class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">
+                &#34;[Teammate&#39;s feedback or testimonial]&#34;
+              </p>
+            </div>
+          </div>
+
+          <footer class="pt-md mt-md border-t border-light-border dark:border-dark-border">
+            <a href="#" class="editorial-link font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">View project →</a>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="border-t border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background">
+    <div class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter py-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Anja Nedeljkovic</span>
+        <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Designed with curiosity.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-md">
+        <a href="index.html" class="font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface" data-design-text-token="label-lg">Home</a>
+        <a href="projects.html" class="font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface" data-design-text-token="label-lg">Projects</a>
+        <a href="about.html" class="font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface" data-design-text-token="label-lg">About</a>
+        <span class="text-light-border dark:text-dark-border" aria-hidden="true">·</span>
+        <span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">© <span data-current-year>2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'anja-portfolio-theme';
+      function getStoredTheme() {
+        try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+      }
+      function setStoredTheme(theme) {
+        try { window.localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
+      }
+      function getPreferredTheme() {
+        var stored = getStoredTheme();
+        if (stored === 'dark' || stored === 'light') return stored;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+        return 'light';
+      }
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          var icon = btn.querySelector('[data-theme-icon]');
+          if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      applyTheme(getPreferredTheme());
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+          setStoredTheme(nextTheme);
+          applyTheme(nextTheme);
+        });
+      });
+      var menuBtn = document.querySelector('[data-mobile-menu-toggle]');
+      var mobileMenu = document.querySelector('[data-mobile-menu]');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          mobileMenu.classList.toggle('hidden', isExpanded);
+        });
+      }
+      document.querySelectorAll('[data-current-year]').forEach(function (el) {
+        el.textContent = String(new Date().getFullYear());
+      });
+    })();
+  </script>
+
+
+</body></html>

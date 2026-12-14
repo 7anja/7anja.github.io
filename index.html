@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anja Nedeljkovic — Bioinformatics &amp; Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F8F6F1',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#EEEAE2',
+        'light-on-surface': '#252A27',
+        'light-on-surface-secondary': '#626A63',
+        'light-primary': '#58745F',
+        'light-primary-hover': '#405B47',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B58B75',
+        'light-on-secondary': '#252A27',
+        'light-border': '#DEDCD3',
+        'light-highlight': '#E5EBDD',
+        'light-decorative': '#D8C6AF',
+        'dark-background': '#171C19',
+        'dark-surface': '#222A25',
+        'dark-surface-secondary': '#2B352E',
+        'dark-on-surface': '#F1F0E9',
+        'dark-on-surface-secondary': '#C0C9BF',
+        'dark-primary': '#A4C5A7',
+        'dark-primary-hover': '#BED8BE',
+        'dark-on-primary': '#171C19',
+        'dark-secondary': '#D0A78D',
+        'dark-on-secondary': '#171C19',
+        'dark-border': '#414D43',
+        'dark-highlight': '#303E33',
+        'dark-decorative': '#796B58',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '32px',
+        'full': '999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '8px',
+        'sm': '16px',
+        'md': '24px',
+        'lg': '40px',
+        'xl': '64px',
+        'xxl': '96px',
+        'section': '120px',
+        'mobile-gutter': '20px',
+        'desktop-gutter': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'editorial-note': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '240ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* Anja Nedeljkovic — Personal Portfolio ("The Art of Science")
+   Shared editorial CSS tokens, typography helpers, and micro-interactions */
+
+:root {
+  --bg: #F8F6F1;
+  --surface: #FFFFFF;
+  --surface-secondary: #EEEAE2;
+  --text-primary: #252A27;
+  --text-secondary: #626A63;
+  --accent: #58745F;
+  --accent-hover: #405B47;
+  --accent-secondary: #B58B75;
+  --border: #DEDCD3;
+  --highlight: #E5EBDD;
+  --decorative: #D8C6AF;
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.07);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.10);
+}
+
+html.dark {
+  --bg: #171C19;
+  --surface: #222A25;
+  --surface-secondary: #2B352E;
+  --text-primary: #F1F0E9;
+  --text-secondary: #C0C9BF;
+  --accent: #A4C5A7;
+  --accent-hover: #BED8BE;
+  --accent-secondary: #D0A78D;
+  --border: #414D43;
+  --highlight: #303E33;
+  --decorative: #796B58;
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.18);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.editorial-shadow-subtle {
+  box-shadow: var(--shadow-subtle);
+}
+
+.editorial-shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+.editorial-card-hover {
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), box-shadow 240ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease-out;
+}
+
+.editorial-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.interest-tile-media {
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.interest-tile:hover .interest-tile-media {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-card-hover,
+  .editorial-link::after,
+  .interest-tile-media {
+    transition: none !important;
+  }
+  .editorial-card-hover:hover {
+    transform: none;
+  }
+  .interest-tile:hover .interest-tile-media {
+    transform: none;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-sm border-b border-light-border dark:border-dark-border">
+    <div class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter h-[80px] flex items-center justify-between gap-md">
+      <a href="index.html" class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" data-design-text-token="title-lg">
+        Anja Nedeljkovic
+      </a>
+
+      <div class="flex items-center gap-md md:gap-lg">
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-lg">
+          <a href="index.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-1" data-design-text-token="label-lg">Home</a>
+          <a href="projects.html" class="editorial-link font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Projects</a>
+          <a href="about.html" class="editorial-link font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-theme-toggle type="button" aria-pressed="false" aria-label="Switch to dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-secondary dark:border-dark-border dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-border bg-light-surface text-light-on-surface dark:border-dark-border dark:bg-dark-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" data-mobile-menu aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background px-mobile-gutter py-sm">
+      <div class="flex flex-col gap-sm">
+        <a href="index.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary py-xs" data-design-text-token="label-lg">Home</a>
+        <a href="projects.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-xs" data-design-text-token="label-lg">Projects</a>
+        <a href="about.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-xs" data-design-text-token="label-lg">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. Hero Section -->
+    <section class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter pt-lg pb-xl md:pt-xl md:pb-xxl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
+        <!-- Left Side -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-md">
+          <div class="inline-flex items-center gap-xs">
+            <span class="w-6 h-px bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">
+              BIOINFORMATICS STUDENT · FAMNIT
+            </span>
+          </div>
+
+          <h1 class="font-display text-display-hero-mobile md:text-display-hero text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-hero">
+            Where science meets <em class="italic font-normal text-light-primary dark:text-dark-primary">creativity.</em>
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty" data-design-text-token="body-lg">
+            Hi, I&#39;m Anja — a bioinformatics student fascinated by genetics, bioprinting and the connections between science and the world around us.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm pt-xs w-full sm:w-auto">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="../../cv.pdf" download="Anja_Nedeljkovic_CV.pdf" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Download CV</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="projects.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-transparent border border-light-border text-light-on-surface hover:bg-light-surface-secondary dark:border-dark-border dark:text-dark-on-surface dark:hover:bg-dark-surface-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore my work</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Editorial Portrait Placeholder -->
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[420px]">
+            <!-- Subtle botanical decorative rings -->
+            <div class="absolute -top-4 -right-4 w-28 h-28 rounded-full border border-light-decorative dark:border-dark-decorative pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute -bottom-5 -left-5 w-20 h-20 rounded-full bg-light-highlight dark:bg-dark-highlight pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Organic arched editorial frame -->
+            <div class="relative aspect-[4/5] w-full rounded-t-full rounded-b-lg bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border overflow-hidden flex flex-col items-center justify-center p-lg text-center editorial-shadow-subtle">
+              <svg class="w-24 h-24 text-light-primary dark:text-dark-primary opacity-40 mb-md" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <circle cx="48" cy="34" r="14"></circle>
+                <path d="M22 76c0-14 11.6-24 26-24s26 10 26 24"></path>
+                <path d="M48 12c4 6 10 8 16 8M48 12c-4 6-10 8-16 8" stroke-dasharray="2 3"></path>
+              </svg>
+              <p class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface mb-xs" data-design-text-token="title-lg">
+                Editorial Portrait
+              </p>
+              <p class="font-body text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-[240px]" data-design-text-token="label-lg">
+                [Portrait placeholder — add personal photograph here]
+              </p>
+            </div>
+
+            <!-- Floating editorial note -->
+            <div class="absolute -bottom-3 right-4 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-full px-md py-xs editorial-shadow-medium">
+              <p class="font-editorial italic text-editorial-note text-light-on-surface dark:text-dark-on-surface" data-design-text-token="editorial-note">
+                Curious mind. Creative soul.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter">
+      <hr class="border-t border-light-border dark:border-dark-border">
+    </div>
+
+    <!-- 2. Short Introduction -->
+    <section class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter py-xl md:py-xxl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <div class="lg:col-span-5">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary block mb-xs" data-design-text-token="label-sm">Perspective</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+            A little about how I think.
+          </h2>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-md max-w-prose">
+          <p class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty" data-design-text-token="body-lg">
+            I&#39;ve never believed that analytical thinking and artistic expression live in separate worlds. Studying bioinformatics at FAMNIT gives me the tools to read biological complexity with precision, while my curiosity about genetics and bioprinting keeps me asking what science can build next.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty" data-design-text-token="body-md">
+            Outside the lab and lecture hall, I value thoughtful organisation, warm collaboration, and creative outlets—from folk dance and music to cooking and nature—that keep my perspective grounded and open.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Highlights -->
+    <section class="bg-light-surface-secondary/50 dark:bg-dark-surface-secondary/40 border-y border-light-border dark:border-dark-border py-xl md:py-xxl">
+      <div class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md md:gap-lg items-stretch">
+          <!-- CARD 01 — SCIENCE -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-lg rounded-lg bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border editorial-shadow-subtle editorial-card-hover">
+            <div>
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">CARD 01 — SCIENCE</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">biotech</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-xs" data-design-text-token="title-lg">
+                Biology &amp; Data
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="body-md">
+                Exploring the intersection of biology and data.
+              </p>
+            </div>
+            <div class="mt-lg pt-sm border-t border-light-border dark:border-dark-border">
+              <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Structure &amp; logic</span>
+            </div>
+          </article>
+
+          <!-- CARD 02 — CURIOSITY -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-lg rounded-lg bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border editorial-shadow-subtle editorial-card-hover">
+            <div>
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">CARD 02 — CURIOSITY</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">genetics</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-xs" data-design-text-token="title-lg">
+                Emerging Science
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="body-md">
+                Interested in genetics, bioprinting and emerging scientific possibilities.
+              </p>
+            </div>
+            <div class="mt-lg pt-sm border-t border-light-border dark:border-dark-border">
+              <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Imagination &amp; inquiry</span>
+            </div>
+          </article>
+
+          <!-- CARD 03 — PERSONALITY -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between p-lg rounded-lg bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border editorial-shadow-subtle editorial-card-hover">
+            <div>
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">CARD 03 — PERSONALITY</span>
+                <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">eco</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-xs" data-design-text-token="title-lg">
+                Thoughtful Presence
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="body-md">
+                Organisation, kindness and a genuine smile in everything I do.
+              </p>
+            </div>
+            <div class="mt-lg pt-sm border-t border-light-border dark:border-dark-border">
+              <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Warmth &amp; clarity</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Personal Interests Strip -->
+    <section class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter py-xl md:py-xxl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-sm mb-lg">
+        <div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-secondary dark:text-dark-on-surface-secondary block mb-xs" data-design-text-token="label-sm">Beyond the Lab</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+            Personal inspirations
+          </h2>
+        </div>
+        <a href="about.html#outside-academics" class="editorial-link font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+          See more on About →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-sm md:gap-md">
+        <!-- Tile 1: Folk dance -->
+        <div class="interest-tile group flex flex-col gap-xs">
+          <div class="aspect-[4/5] rounded-lg bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border overflow-hidden flex flex-col items-center justify-center p-md text-center">
+            <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary mb-xs interest-tile-media" aria-hidden="true">music_note</span>
+            <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Tradition</span>
+          </div>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Folk dance</span>
+        </div>
+
+        <!-- Tile 2: Music -->
+        <div class="interest-tile group flex flex-col gap-xs">
+          <div class="aspect-[4/5] rounded-lg bg-light-highlight dark:bg-dark-highlight border border-light-border dark:border-dark-border overflow-hidden flex flex-col items-center justify-center p-md text-center">
+            <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary mb-xs interest-tile-media" aria-hidden="true">headphones</span>
+            <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Rhythm</span>
+          </div>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Music</span>
+        </div>
+
+        <!-- Tile 3: Cooking -->
+        <div class="interest-tile group flex flex-col gap-xs">
+          <div class="aspect-[4/5] rounded-lg bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border overflow-hidden flex flex-col items-center justify-center p-md text-center">
+            <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary mb-xs interest-tile-media" aria-hidden="true">skillet</span>
+            <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Craft</span>
+          </div>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Cooking</span>
+        </div>
+
+        <!-- Tile 4: Nature -->
+        <div class="interest-tile group flex flex-col gap-xs">
+          <div class="aspect-[4/5] rounded-lg bg-light-highlight dark:bg-dark-highlight border border-light-border dark:border-dark-border overflow-hidden flex flex-col items-center justify-center p-md text-center">
+            <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary mb-xs interest-tile-media" aria-hidden="true">park</span>
+            <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Botany</span>
+          </div>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Nature</span>
+        </div>
+
+        <!-- Tile 5: Fashion -->
+        <div class="interest-tile group flex flex-col gap-xs col-span-2 sm:col-span-1">
+          <div class="aspect-[4/5] rounded-lg bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border overflow-hidden flex flex-col items-center justify-center p-md text-center">
+            <span class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary mb-xs interest-tile-media" aria-hidden="true">checkroom</span>
+            <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Aesthetic</span>
+          </div>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Fashion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Final CTA -->
+    <section class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter pb-xl md:pb-xxl">
+      <div class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-lg md:p-xl text-center flex flex-col items-center gap-md editorial-shadow-subtle">
+        <span class="w-10 h-px bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+          Good things start with curiosity.
+        </h2>
+        <p class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty" data-design-text-token="body-lg">
+          I&#39;m always interested in learning, collaborating and discovering new opportunities.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-sm pt-xs">
+          <!-- COMPONENT: button-primary -->
+          <a href="projects.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore projects</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="about.html#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-transparent border border-light-border text-light-on-surface hover:bg-light-surface-secondary dark:border-dark-border dark:text-dark-on-surface dark:hover:bg-dark-surface-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get in touch</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="border-t border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background">
+    <div class="max-w-[1200px] mx-auto px-mobile-gutter md:px-desktop-gutter py-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Anja Nedeljkovic</span>
+        <span class="font-editorial italic text-editorial-note text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="editorial-note">Designed with curiosity.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-md">
+        <a href="index.html" class="font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface" data-design-text-token="label-lg">Home</a>
+        <a href="projects.html" class="font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface" data-design-text-token="label-lg">Projects</a>
+        <a href="about.html" class="font-label text-label-lg text-light-on-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-secondary dark:hover:text-dark-on-surface" data-design-text-token="label-lg">About</a>
+        <span class="text-light-border dark:text-dark-border" aria-hidden="true">·</span>
+        <span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary" data-design-text-token="label-sm">© <span data-current-year>2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'anja-portfolio-theme';
+      function getStoredTheme() {
+        try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+      }
+      function setStoredTheme(theme) {
+        try { window.localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
+      }
+      function getPreferredTheme() {
+        var stored = getStoredTheme();
+        if (stored === 'dark' || stored === 'light') return stored;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+        return 'light';
+      }
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          var icon = btn.querySelector('[data-theme-icon]');
+          if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      applyTheme(getPreferredTheme());
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+          setStoredTheme(nextTheme);
+          applyTheme(nextTheme);
+        });
+      });
+      var menuBtn = document.querySelector('[data-mobile-menu-toggle]');
+      var mobileMenu = document.querySelector('[data-mobile-menu]');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          mobileMenu.classList.toggle('hidden', isExpanded);
+        });
+      }
+      document.querySelectorAll('[data-current-year]').forEach(function (el) {
+        el.textContent = String(new Date().getFullYear());
+      });
+    })();
+  </script>
+
+
+</body></html>
